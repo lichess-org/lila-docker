@@ -43,6 +43,9 @@ services:
       - LILA_SITE_NAME=${LILA_SITE_NAME:-lichess preview}
       - LILA_SESSION_COOKIE=${LILA_SESSION_COOKIE:-lila2}
       - LILA_EXPLORER_ENDPOINT=https://${PREVIEW_EXPLORER_DOMAIN:-explorer.preview.lichess.app}
+      # only set on the main preview site, via the Portainer stack env
+      - YOUTUBE_CLIENT_ID
+      - YOUTUBE_CLIENT_SECRET
     volumes:
       - ./conf/lila.conf:/lila/conf/application.conf
       - lila-assets-data:/lila/public:ro
